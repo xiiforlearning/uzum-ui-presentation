@@ -1,0 +1,669 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+	<title>React Native</title>
+
+	<link rel="stylesheet" href="dist/reset.css">
+	<link rel="stylesheet" href="dist/reveal.css">
+	<link rel="stylesheet" href="dist/theme/black.css" id="theme">
+
+	<!-- Theme used for syntax highlighted code -->
+	<link rel="stylesheet" href="plugin/highlight/monokai.css" id="highlight-theme">
+</head>
+
+<body>
+	<div class="reveal">
+		<div class="slides">
+			<section>
+				<section>
+					<img src="dist/assets/main.webp" style="height: 240px; background: transparent;">
+					<h3 style="font-size: 24px;">UI-библиотека: как не превратить её в кладбище</h3>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">На примере реального проекта</h3>
+					<a href="#" target="_blank">
+						<img src="dist/assets/uzum-ui.svg" style="width: 480px; background: transparent;">
+					</a>
+				</section>
+				<section>
+					<h3>Презентация</h3>
+					<p>
+						<small>Подготовлена <a href="https://www.linkedin.com/in/otabekazamov/" target="_blank">Отабеком
+								Азамовым</a> для митапа <a href="#" target="_blank">KapitaLab</a></small>
+					</p>
+					<a href="#" target="_blank">
+						<img src="dist/assets/kapitalab.jpg"
+							style="width: 240px; background: transparent; border-radius: 48px;">
+					</a>
+					<aside class="notes">
+
+					</aside>
+				</section>
+			</section>
+
+			<section data-transition="zoom">
+				<section>
+					<a href="#" target="_blank">
+						<img src="dist/assets/sticker.webp" style="width: 240px; background: transparent;">
+					</a>
+					<h3>Что такое компонент?</h3>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section>
+					<h3>Примеры компонентов</h3>
+					<div class="r-stack">
+						<video class="fragment fade-in-then-out" autoplay loop
+							style="background: white;  height: 200px; padding: 15px; border-radius: 15px;">
+							<source src="dist/assets/button.mov">
+						</video>
+						<img class="fragment fade-in-then-out" src="dist/assets/status0.png"
+							style="background: white;  height: 200px; padding: 15px; border-radius: 15px;">
+						<img class="fragment fade-in-then-out" src="dist/assets/list.png"
+							style="background: white; height: 200px;  padding: 15px; border-radius: 15px;">
+						<img class="fragment fade-in-then-out" src="dist/assets/status.png"
+							style="background: white; height: 200px; padding: 15px; border-radius: 15px;">
+						<img class="fragment fade-in-then-out" src="dist/assets/status2.png"
+							style="background: white; height: 200px; padding: 15px; border-radius: 15px;">
+						<img class="fragment fade-in-then-out" src="dist/assets/stepper.png"
+							style="background: white; height: 200px; padding: 15px; border-radius: 15px;">
+						<img class="fragment fade-in-then-out" src="dist/assets/table.png"
+							style="background: white; height: 200px; padding: 15px; border-radius: 15px;">
+					</div>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-transition="zoom" data-background-video="dist/assets/component.mov"
+					data-background-video-loop data-background-video-muted data-background-opacity="0.1">
+					<h3
+						style="padding: 10px; background-color: rgba(0, 0, 0, 0.3); border-radius: 5px; border: solid 3px white;">
+						<small>Так зачем нужны компоненты?</small>
+						<p class="fragment fade-up">Давайте разберем</p>
+					</h3>
+
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-background-color="#060306" data-transition="zoom">
+					<h3>Без компонентов</h3>
+					<pre
+						style="margin: 0; font-size: 12px; background-color: rgba(0,0,0,0.1); padding: 10px; border-radius: 4px; overflow-x: auto;">
+							<code>
+<!-- Каждый раз пишем одно и то же -->
+<button style="background: blue; color: white; padding: 10px;">
+  Сохранить
+</button>
+<button style="background: blue; color: white; padding: 10px;">
+  Отправить
+</button>
+<button style="background: blue; color: white; padding: 10px;">
+  Удалить
+</button>
+							</code>
+						</pre>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-background-color="#060306" data-transition="convex">
+					<h3>C компонентами</h3>
+					<pre
+						style="margin: 0; font-size: 12px; background-color: rgba(0,0,0,0.1); padding: 10px; border-radius: 4px; overflow-x: auto;">
+							<code>
+<!-- Один раз создали компонент -->
+<UButton type="primary">Сохранить</UButton>
+<UButton type="primary">Отправить</UButton>
+<UButton type="primary">Удалить</UButton>
+							</code>
+						</pre>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Преимущества компонентного подхода</h3>
+					<a href="#" target="_blank">
+						<img src="dist/assets/sticker2.webp" style="width: 240px;">
+					</a>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-transition="convex">
+					<div style="font-size: 24px; text-align: left;">
+						<p class="fragment fade-up">Переиспользование — один раз написали, используем везде</p>
+						<p class="fragment fade-up">Единообразие — все кнопки выглядят одинаково</p>
+						<p class="fragment fade-up">Удобство изменений — изменили компонент, обновились все места</p>
+						<p class="fragment fade-up">Разделение ответственности — каждый компонент делает одну вещь</p>
+					</div>
+					<aside class="notes">
+
+					</aside>
+				</section>
+			</section>
+
+			<section data-transition="zoom">
+				<section>
+					<h3 style="font-size: 24px;">Прежде чем превратить UI-компоненты в кладбище</h3>
+					<img class="fragment fade-up" src="dist/assets/sticker3.webp"
+						style="height: 240px; background: transparent;">
+				</section>
+				<section>
+					<h4 class="fragment fade-up">
+						Как сделать компоненты плохо
+					</h4>
+					<video class="fragment fade-up" autoplay muted loop style="height: 360px; border-radius: 48px;">
+						<source src="dist/assets/11.mp4">
+					</video>
+
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">Слишком узкая логика, завязанная на конкретный кейс</h3>
+					<pre
+						style="margin: 0; font-size: 12px; background-color: rgba(0,0,0,0.1); padding: 10px; border-radius: 4px; overflow-x: auto;">
+							<code>
+<!-- Плохо: компонент завязан на конкретную бизнес-логику -->
+
+<template>
+  <div class="user-profile-card">
+    <img :src="user.avatar" />
+    <h3>{{ user.name }}</h3>
+    <button @click="sendEmail">Отправить email</button>
+  </div>
+</template>
+							</code>
+						</pre>
+					<aside class="notes">
+						Почему это плохо:
+						- Нельзя использовать для других сущностей
+						- Логика отправки email жёстко зашита
+						- Невозможно кастомизировать без переписывания
+
+						Решение в Uzum UI:
+						Компоненты делаются максимально абстрактными. Например, `UButton` не знает, что он «кнопка
+						отправки email» — это просто кнопка с гибким API.
+					</aside>
+				</section>
+
+				<section>
+					<h3 style="font-size: 24px;">Жёсткие зависимости от внешних библиотек</h3>
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+  <code class="language-js">// Плохо: компонент зависит от конкретной библиотеки валидации
+
+import { validator } from 'some-specific-library'
+
+export default {
+  props: {
+    value: String,
+    rules: Array
+  },
+  methods: {
+    validate() {
+      return validator.validate(this.value, this.rules)
+    }
+  }
+}
+</code>
+</pre>
+
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section>
+					<h3 style="font-size: 24px;">Сложный и перегруженный API</h3>
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+  <code class="language-js">// Плохо: неявное название пропсов, которые конфликтуют друг с другом
+
+&lt;MyComponent
+  :primary="true"
+  :secondary="true"  // конфликт!
+  :size="'large'"
+  :small="true"      // конфликт!
+  :color="'red'"
+  :backgroundColor="'blue'"
+  :textColor="'green'"
+/&gt;
+</code>
+</pre>
+
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section>
+					<h3 style="font-size: 24px;">Пример из Uzum UI — как это решено правильно</h3>
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+  <code class="language-js">
+if (__DEV__) {
+  watchEffect(() => {
+    const { dashed, ghost, text, secondary, tertiary, quaternary } = props
+    if (
+      (dashed || ghost || text) &&
+      (secondary || tertiary || quaternary)
+    ) {
+      warnOnce(
+        'button',
+        "`dashed`, `ghost` and `text` props can't be used along with `secondary`, `tertiary` and `quaternary` props."
+      )
+    }
+  })
+}
+</code>
+</pre>
+					<h3 class="fragment fade-up" style="font-size: 16px; text-align: left;">Принцип: Предупреждать о
+						конфликтах на этапе разработки, а не молча игнорировать</h3>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+
+				<section>
+					<h3 style="font-size: 24px;">Отсутствие документации и примеров</h3>
+					<pre class="fragment fade-up">
+  <code class="language-js">
+src/button/
+  ├── demos/enUS/
+  │   ├── basic.demo.vue
+  │   ├── size.demo.vue
+  │   ├── color.demo.vue
+  │   └── index.demo-entry.md
+  ├── src/Button.tsx
+  └── index.ts
+</code>
+</pre>
+					<aside class="notes">
+
+					</aside>
+
+
+				</section>
+			</section>
+
+			<section data-transition="zoom">
+				<section>
+					<img src="dist/assets/sticker4.webp" style="height: 240px; background: transparent;">
+					<h3 style="font-size: 24px;">Характеристики хорошего компонента</h3>
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">Простота API</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code class="language-ts">export const buttonProps = {
+  // Основные пропсы
+  type: {
+    type: String as PropType<'default' | 'primary' | 'info' | 'success' | 'warning' | 'error'>,
+    default: 'default'
+  },
+  size: String as PropType<'tiny' | 'small' | 'medium' | 'large'>,
+  disabled: Boolean,
+  loading: Boolean,
+
+  // Визуальные варианты (взаимоисключающие)
+  text: Boolean,
+  ghost: Boolean,
+  dashed: Boolean,
+  secondary: Boolean,
+  tertiary: Boolean,
+
+  // Поведение
+  block: Boolean,
+  circle: Boolean,
+  round: Boolean,
+
+  // События
+  onClick: [Function, Array] as PropType&lt;MaybeArray&lt;(e: MouseEvent) =&gt; void&gt;&gt;
+} as const</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">Гибкость и изоляция</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code class="language-ts">
+
+export const buttonProps = {
+  const cssVarsRef = computed(() => {
+  const theme = themeRef.value
+  return {
+    '--u-color': color || self[createKey('color', mergedType)],
+    '--u-color-hover': color ? createHoverColor(color) : self[createKey('colorHover', mergedType)],
+    '--u-text-color': textColor || self[createKey('textColor', mergedType)],
+    // ... и т.д.
+  }
+})
+
+</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+
+
+				<section>
+					<h3 style="font-size: 24px;">Предсказуемость поведения</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code>
+
+<!-- В форме с валидацией -->
+&lt;UForm :rules="rules"&gt;
+  &lt;UFormItem label="Email" name="email"&gt;
+    &lt;UInput 
+      v-model:value="email" 
+      status="error"
+      placeholder="Введите email"
+    />
+  &lt;/UFormItem&gt;
+&lt;/UForm&gt;
+
+<!-- Отдельно, без формы -->
+&lt;UInput 
+  v-model:value="email" 
+  status="error"
+  placeholder="Введите email"
+/&gt;
+
+<!-- В модальном окне -->
+&lt;UModal&gt;
+  &lt;UInput 
+    v-model:value="email" 
+    status="error"
+    placeholder="Введите email"
+  />
+&lt;/UModal&gt;
+
+</code>
+  </pre>
+					<aside class="notes"></aside>
+				</section>
+
+				<section>
+					<h3 style="font-size: 24px;">Реализация в Uzum UI</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code class="language-ts">
+
+const mergedStatusRef = computed(() => {
+  // Приоритет: явный проп > статус из формы > дефолт
+  if (props.status) return props.status  
+  
+  // Явно заданный статус
+  const { validationStatus } = UFormItem || {}
+
+  // Из контекста формы
+  if (validationStatus) return validationStatus.value  
+  
+  // Нет ошибки
+  return undefined
+})
+
+</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Документированность</h3>
+					<div style="font-size: 24px; text-align: left; margin-top: 50px;">
+						<p class="fragment fade-up">Демо-файлы — живые примеры использования</p>
+						<p class="fragment fade-up">TypeScript типы — автодополнение и проверка типов</p>
+						<p class="fragment fade-up">Тесты — гарантия работоспособности</p>
+						<p class="fragment fade-up">Changelog — история изменений API</p>
+					</div>
+					<aside class="notes">
+
+					</aside>
+				</section>
+			</section>
+
+			<section data-transition="zoom">
+				<section>
+					<img src="dist/assets/sticker5.webp" style="height: 240px; background: transparent;">
+					<h3 style="font-size: 24px;">Практические инженерные приёмы</h3>
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">Композиция vs наследование</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code class="language-ts">
+		
+&lt;UChat
+  :chat-items="chatItems"
+  :messages="messages"
+  @message-send="handleMessageSend"
+&gt;
+  <!-- Внутри Chat использует композицию: -->
+  <!-- ChatSidebar (список чатов) -->
+  <!-- ChatMainArea (область сообщений) -->
+  <!-- Footer (поле ввода) -->
+&lt;/UChat&gt;
+	</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+				<section>
+					<h3 style="font-size: 24px;">Структура компонентов:</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code>
+
+UChat (основной компонент)
+  ├── ChatSidebar (боковая панель)
+  │   ├── ChatListItems (элементы списка)
+  │   └── Header (заголовок)
+  ├── ChatMainArea (основная область)
+  │   ├── Header (заголовок чата)
+  │   ├── ChatMessages (сообщения)
+  │   └── Footer (поле ввода)
+  └── Events (события для интеграции)
+
+</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+
+
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Преимущества композиции:</h3>
+					<div style="font-size: 24px; text-align: left; margin-top: 50px;">
+						<p class="fragment fade-up">- ✅ Каждая часть может быть переиспользована отдельно</p>
+						<p class="fragment fade-up">- ✅ Легко тестировать отдельные части (Sidebar, MainArea)</p>
+						<p class="fragment fade-up">- ✅ Можно кастомизировать каждую часть через пропсы</p>
+						<p class="fragment fade-up">- ✅ Изменения в одной части не ломают другие</p>
+						<p class="fragment fade-up">- ✅ Чёткое разделение ответственности</p>
+					</div>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section>
+					<h3 style="font-size: 24px;">Тестирование</h3>
+
+					<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code class="language-ts">
+
+describe('u-button', () => {
+  it('should work with import on demand', () => {
+    mount(UButton)
+  })
+  
+  it('clickable', async () => {
+    const onClick = jest.fn()
+    const inst = mount(UButton, {
+      props: { onClick }
+    })
+    await inst.trigger('click')
+    expect(onClick).toHaveBeenCalled()
+  })
+  
+  it('disabled', async () => {
+    const onClick = jest.fn()
+    const inst = mount(UButton, {
+      props: { disabled: true, onClick }
+    })
+    await inst.trigger('click')
+    expect(onClick).not.toHaveBeenCalled()
+  })
+  
+})
+
+</code>
+  </pre>
+
+					<aside class="notes"></aside>
+				</section>
+			</section>
+
+			<section data-transition="zoom">
+				<section>
+					<img src="dist/assets/sticker6.webp" style="height: 240px; background: transparent;">
+					<h3 style="font-size: 24px;">Командные и организационные аспекты</h3>
+				</section>
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Дизайн-система как продукт</h3>
+					<h4 class="fragment fade-up" style="font-size: 18px;">Практики в Uzum UI:</h3>
+					<div style="font-size: 24px; text-align: left; margin-top: 50px;">
+						<p class="fragment fade-up">Версионирование — каждый релиз имеет версию (1.12.18)</p>
+						<p class="fragment fade-up">Changelog — все изменения документируются</p>
+						<p class="fragment fade-up">Обратная совместимость — старые API помечаются как <span style="color: red">deprecated</span>, но продолжают работать</p>
+					</div>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Пример из Changelog:</h3>
+						<pre
+						style="margin:0;font-size:12px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code>
+		
+## 1.12.18 (2026-01-30)
+
+### Фичи
+- `u-data-table` - добавлен новый проп `default-empty-value`
+
+### Фиксы
+- `u-header` — исправлена реактивность активного элемента меню
+- `u-data-table` — исправлено поведение при пустых значениях
+	</code>
+  </pre>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section data-transition="convex">
+					<img class="fragment fade-up" src="dist/assets/meme.webp" style="height: 240px; background: transparent;">
+					<h3 style="font-size: 24px;">Code review и API-дизайн</h3>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Процесс в Uzum UI:</h3>
+					<div style="font-size: 24px; text-align: left; margin-top: 50px;">
+						<p class="fragment fade-up">Обсуждение API до реализации — избегаем «лишних» пропсов</p>
+						<p class="fragment fade-up">Обязательный code review для UI-библиотеки</p>
+						<p class="fragment fade-up">MR checklist — стандартизированный процесс</p>
+					<aside class="notes">
+
+					</aside>
+				</section>
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Пример MR checklist:</h3>
+						<pre
+						style="margin:0;font-size:18px;background-color:rgba(0,0,0,0.1);padding:10px;border-radius:4px;overflow-x:auto;">
+    <code>
+		
+		- [ ] Я проверил обратную совместимость
+		- [ ] Я сделал все максимально кастомизируемым 
+		- [ ] Я добавил тесты
+		- [ ] Я обновил документацию
+
+	</code>
+  </pre>
+					<aside class="notes">
+
+					</aside>
+				</section>
+
+				<section data-transition="convex">
+					<h3 style="font-size: 24px;">Как применять в своём проекте</h3>
+					<div style="font-size: 24px; text-align: left; margin-top: 50px;">
+						<p class="fragment fade-up">Начните с простого</p>
+						<p class="fragment fade-up">Думайте об API до реализации</p>
+						<p class="fragment fade-up">Используйте TypeScript</p>
+						<p class="fragment fade-up">Пишите тесты</p>
+						<p class="fragment fade-up">Документируйте изменения</p>
+					<aside class="notes">
+
+					</aside>
+				</section>
+			</section>
+
+
+			<section data-transition="zoom">
+				<section data-transition="convex">
+					<a href="#" target="_blank">
+						<img src="dist/assets/uzum-ui.svg" style="width: 480px; margin-bottom: 50px; background: transparent;">
+					</a>
+					<h3 style="font-size: 24px;">Думаю на этом все...</h3>
+					<p class="fragment">
+						<small>ну как минимум все что я успел рассказать об <a href="https://reactnative.dev" target="_blank">Uzum UI</a></small>
+					</p>
+				</section>
+			</section>
+		</div>
+	</div>
+
+	<script src="dist/reveal.js"></script>
+	<script src="plugin/notes/notes.js"></script>
+	<script src="plugin/markdown/markdown.js"></script>
+	<script src="plugin/highlight/highlight.js"></script>
+	<script>
+		// More info about initialization & config:
+		// - https://revealjs.com/initialization/
+		// - https://revealjs.com/config/
+		Reveal.initialize({
+			hash: true,
+
+			// Learn about plugins: https://revealjs.com/plugins/
+			plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+		});
+		Reveal.configure({ preloadIframes: true });
+	</script>
+</body>
+
+</html>
