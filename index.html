@@ -28,7 +28,7 @@
 				</section>
 				<section>
 					<h3 style="font-size: 24px;">На примере реального проекта</h3>
-					<a href="#" target="_blank">
+					<a href="https://uzum-ui.kapitalbank.uz/" target="_blank">
 						<img src="dist/assets/uzum-ui.svg" style="width: 480px; background: transparent;">
 					</a>
 				</section>
@@ -50,7 +50,7 @@
 
 			<section data-transition="zoom">
 				<section>
-					<a href="#" target="_blank">
+					<a href="#">
 						<img src="dist/assets/sticker.webp" style="width: 240px; background: transparent;">
 					</a>
 					<h3>Что такое компонент?</h3>
@@ -63,7 +63,7 @@
 					<div class="r-stack">
 						<video class="fragment fade-in-then-out" autoplay loop
 							style="background: white;  height: 200px; padding: 15px; border-radius: 15px;">
-							<source src="dist/assets/button.mov">
+							<source src="dist/assets/button.mov" autoplay loop>
 						</video>
 						<img class="fragment fade-in-then-out" src="dist/assets/status0.png"
 							style="background: white;  height: 200px; padding: 15px; border-radius: 15px;">
@@ -121,9 +121,9 @@
 						style="margin: 0; font-size: 12px; background-color: rgba(0,0,0,0.1); padding: 10px; border-radius: 4px; overflow-x: auto;">
 							<code>
 <!-- Один раз создали компонент -->
-<UButton type="primary">Сохранить</UButton>
-<UButton type="primary">Отправить</UButton>
-<UButton type="primary">Удалить</UButton>
+&lt;UButton type="primary"&gt;Сохранить&lt;/UButton&gt;
+&lt;UButton type="primary"&gt;Отправить&lt;/UButton&gt;
+&lt;UButton type="primary"&gt;Удалить&lt;/UButton&gt;
 							</code>
 						</pre>
 					<aside class="notes">
@@ -132,7 +132,7 @@
 				</section>
 				<section data-transition="convex">
 					<h3 style="font-size: 24px;">Преимущества компонентного подхода</h3>
-					<a href="#" target="_blank">
+					<a href="#">
 						<img src="dist/assets/sticker2.webp" style="width: 240px;">
 					</a>
 					<aside class="notes">
@@ -141,7 +141,7 @@
 				</section>
 				<section data-transition="convex">
 					<div style="font-size: 24px; text-align: left;">
-						<p class="fragment fade-up">Переиспользование — один раз написали, используем везде</p>
+						<p>Переиспользование — один раз написали, используем везде</p>
 						<p class="fragment fade-up">Единообразие — все кнопки выглядят одинаково</p>
 						<p class="fragment fade-up">Удобство изменений — изменили компонент, обновились все места</p>
 						<p class="fragment fade-up">Разделение ответственности — каждый компонент делает одну вещь</p>
@@ -155,11 +155,11 @@
 			<section data-transition="zoom">
 				<section>
 					<h3 style="font-size: 24px;">Прежде чем превратить UI-компоненты в кладбище</h3>
-					<img class="fragment fade-up" src="dist/assets/sticker3.webp"
+					<img src="dist/assets/sticker3.webp"
 						style="height: 240px; background: transparent;">
 				</section>
 				<section>
-					<h4 class="fragment fade-up">
+					<h4>
 						Как сделать компоненты плохо
 					</h4>
 					<video class="fragment fade-up" autoplay muted loop style="height: 360px; border-radius: 48px;">
@@ -276,7 +276,7 @@ if (__DEV__) {
 
 				<section>
 					<h3 style="font-size: 24px;">Отсутствие документации и примеров</h3>
-					<pre class="fragment fade-up">
+					<!-- <pre class="fragment fade-up">
   <code class="language-js">
 src/button/
   ├── demos/enUS/
@@ -287,7 +287,7 @@ src/button/
   ├── src/Button.tsx
   └── index.ts
 </code>
-</pre>
+</pre> -->
 					<aside class="notes">
 
 					</aside>
@@ -329,7 +329,7 @@ src/button/
   round: Boolean,
 
   // События
-  onClick: [Function, Array] as PropType&lt;MaybeArray&lt;(e: MouseEvent) =&gt; void&gt;&gt;
+  onClick: [Function, Array] as PropType&lt;MaybeArray&lt;(event: MouseEvent) =&gt; void&gt;&gt;
 } as const</code>
   </pre>
 
@@ -636,12 +636,12 @@ describe('u-button', () => {
 
 			<section data-transition="zoom">
 				<section data-transition="convex">
-					<a href="#" target="_blank">
+					<a href="#">
 						<img src="dist/assets/uzum-ui.svg" style="width: 480px; margin-bottom: 50px; background: transparent;">
 					</a>
 					<h3 style="font-size: 24px;">Думаю на этом все...</h3>
 					<p class="fragment">
-						<small>ну как минимум все что я успел рассказать об <a href="https://reactnative.dev" target="_blank">Uzum UI</a></small>
+						<small>ну как минимум все что я успел рассказать об <a href="https://uzum-ui.kapitalbank.uz/" target="_blank">Uzum UI</a></small>
 					</p>
 				</section>
 			</section>
